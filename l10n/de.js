@@ -100,6 +100,6 @@ OC.L10N.register(
     "Cancel Google Drive import" : "Google Drive-Import abbrechen",
     "_{amount} photo imported_::_{amount} photos imported_" : ["{amount} Foto importiert","{amount} Fotos importiert"],
     "_{count} session queued_::_{count} sessions queued_" : ["{count} Sitzung in der Warteschlange","{count} Sitzungen in der Warteschlange"],
-    "_{amount} file imported ({progress}%)_::_{amount} files imported ({progress}%)_" : ["{amount} Datei importiert ({progress}%)","{amount} Dateien importiert ({progress} %)"]
+    "_{amount} file imported ({progress}%)_::_{amount} files imported ({progress}%)_" : ["{amount} Datei importiert ({progress}%)","{amount} Dateien importiert ({progress} %)"]
 },
 "nplurals=2; plural=(n != 1);");
