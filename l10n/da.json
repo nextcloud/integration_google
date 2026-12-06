@@ -98,6 +98,6 @@
     "Cancel Google Drive import" : "Annuller importen fra Google Drev",
     "_{amount} photo imported_::_{amount} photos imported_" : ["{amount} foto importeret","{amount} fotos importeret"],
     "_{count} session queued_::_{count} sessions queued_" : ["{count} session i kø","{count} sessioner i kø"],
-    "_{amount} file imported ({progress}%)_::_{amount} files imported ({progress}%)_" : ["{amount} fil importeret ({progress} %)","{amount} filer importeret ({progress} %)"]
+    "_{amount} file imported ({progress}%)_::_{amount} files imported ({progress}%)_" : ["{amount} fil importeret ({progress}%)","{amount} filer importeret ({progress}%)"]
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
