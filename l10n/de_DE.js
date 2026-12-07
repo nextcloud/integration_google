@@ -28,7 +28,7 @@ OC.L10N.register(
     "Make sure you set one \"Authorized redirect URI\" to" : "Stellen Sie sicher, dass eine \"Autorisierte Weiterleitungs-URI\" gesetzt ist auf",
     "Put the \"Client ID\" and \"Client secret\" below." : "Unten die \"Client ID\" und \"Client-Geheimnis\" eingeben.",
     "Finally, go to \"APIs & Services\" => \"Library\" and add the following APIs: \"Google Drive API\", \"Google Calendar API\", \"People API\" and \"Google Photos Picker API\"." : "Abschließend gehen Sie zu \"API & Dienste\" =>\"Bibliothek\" und fügen Sie die folgenden APIs hinzu: \"Google Calendar API\", \"People API\" und \"Google Photos API\".",
-    "Your Nextcloud users will then see a \"Connect to Google\" button in their personal settings." : "Ihre Nextcloud-Nutzer sehen dann in ihren persönlichen Einstellungen die Schaltfläche \"Mit Google verbinden\".",
+    "Your Nextcloud users will then see a \"Connect to Google\" button in their personal settings." : "Ihre Nextcloud-Benutzer sehen dann in ihren persönlichen Einstellungen die Schaltfläche \"Mit Google verbinden\".",
     "Client ID" : "Client-ID",
     "Client ID of your Google application" : "Client-ID der Google-Anwendung",
     "Client secret" : "Geheime Zeichenkette des Clients",
