@@ -56,7 +56,7 @@ OC.L10N.register(
     "Starting importing photos in {targetPath} directory" : "Beginn des Imports von Fotos in das Verzeichnis {targetPath}",
     "Failed to start importing Google Photos" : "Der Import von Google Fotos ist fehlgeschlagen",
     "Choose where to write imported photos" : "Auswählen, wohin die Fotos importiert werden sollen",
-    "Starting importing files in {targetPath} directory" : "Import der Dateien im Verzeichnis {targetPath} starten",
+    "Starting importing files in {targetPath} directory" : "Import der Dateien in das Verzeichnis {targetPath} wird gestartet",
     "Failed to start importing Google Drive" : "Import von Google Drive konnte nicht gestartet werden",
     "Choose where to write imported files" : "Auswählen, wohin die Dateien importiert werden sollen",
     "Choose where to write imported \"shared with me\" files" : "Auswählen, wohin importierte \"mit mir geteilte\" Dateien geschrieben werden sollen",

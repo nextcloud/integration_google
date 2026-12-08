@@ -25,6 +25,7 @@
     "Client ID of your Google application" : "ID de client o la vostra aplicació Google",
     "Client secret" : "Secret del client",
     "Client secret of your Google application" : "Secret del client o de la vostra aplicació Google",
+    "Use a pop-up to authenticate" : "Utilitza una finestra emergent per a autenticar-se",
     "Last Google Drive import job at {date}" : "Darrer treball d'importació de Google Drive a {date}",
     "Google Drive background import process will begin soon." : "El procés d'importació de fons de Google Drive començarà aviat.",
     "You can close this page. You will be notified when it finishes." : "Podeu tancar aquesta pàgina. Se us notificarà quan acabi.",

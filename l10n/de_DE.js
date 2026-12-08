@@ -35,7 +35,7 @@ OC.L10N.register(
     "Client secret of your Google application" : "Geheime Zeichenkette des Clients der Google-Anwendung",
     "Use a pop-up to authenticate" : "Pop-up zur Authentifizierung verwenden",
     "Last Google Drive import job at {date}" : "Letzter Google-Drive-Import am {date} ",
-    "Google Drive background import process will begin soon." : "Prozess des Google Drive-Imports wird bald starten.",
+    "Google Drive background import process will begin soon." : "Der Google-Drive-Import im Hintergrund beginnt bald.",
     "You can close this page. You will be notified when it finishes." : "Sie können diese Seite schließen. Sie werden informiert, sobald der Prozess beendet ist.",
     "Successfully connected to Google!" : "Erfolgreich mit Google verbunden!",
     "Google connection error:" : "Google Verbindungsfehler:",
