@@ -2,7 +2,7 @@ OC.L10N.register(
     "integration_google",
     {
     "No logged in user" : "Kein angemeldeter Benutzer",
-    "Missing refresh token in Google response." : "Fehlender Refresh-Token in der Google-Antwort.",
+    "Missing refresh token in Google response." : "Fehlendes Refresh-Token in der Google-Antwort.",
     "Error getting OAuth access token." : "Fehler beim Abrufen des OAuth-Zugriffstokens",
     "Error during OAuth exchanges" : "Fehler beim OAuth-Austausch",
     "Google" : "Google",
@@ -33,7 +33,7 @@ OC.L10N.register(
     "Client ID of your Google application" : "Client-ID der Google-Anwendung",
     "Client secret" : "Geheime Zeichenkette des Clients",
     "Client secret of your Google application" : "Client-Geheimnis der Google-Anwendung",
-    "Use a pop-up to authenticate" : "Pop-up zur Authentifizierung verwenden",
+    "Use a pop-up to authenticate" : "Pop-Up zur Authentifizierung verwenden",
     "Last Google Drive import job at {date}" : "Letzter Google-Drive-Import am {date} ",
     "Google Drive background import process will begin soon." : "Der Google-Drive-Import im Hintergrund beginnt bald.",
     "You can close this page. You will be notified when it finishes." : "Du kannst diese Seite schließen. Du wirst darüber informiert, sobald der Prozess beendet ist.",
