@@ -489,6 +489,7 @@ class GoogleContactsAPIService {
 			return $contactGeneratorReturn;
 		}
 		return [
+			'addressBookKey' => $key,
 			'nbSeen' => $totalContactNumber,
 			'nbAdded' => $nbAdded,
 			'nbUpdated' => $nbUpdated,
