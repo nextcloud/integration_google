@@ -13,6 +13,7 @@
 namespace OCA\Google\Controller;
 
 use OCA\Google\AppInfo\Application;
+use OCA\Google\AuditLog\Operation;
 use OCA\Google\Service\GoogleCalendarAPIService;
 use OCA\Google\Service\GoogleContactsAPIService;
 use OCA\Google\Service\GoogleDriveAPIService;
@@ -21,6 +22,7 @@ use OCA\Google\Service\SecretService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\Config\IUserConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 
 class GoogleAPIController extends Controller {
@@ -37,6 +39,7 @@ class GoogleAPIController extends Controller {
 		private GoogleCalendarAPIService $googleCalendarAPIService,
 		private ?string $userId,
 		private SecretService $secretService,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 		$this->accessToken = $this->userId !== null ? $this->secretService->getEncryptedUserValue($this->userId, 'token') : '';
@@ -138,6 +141,10 @@ class GoogleAPIController extends Controller {
 		if (isset($result['error'])) {
 			return new DataResponse($result['error'], 401);
 		}
+		$this->eventDispatcher->dispatchTyped(Operation::PhotosImportStarted->event('User %s started a Google Photos import of picker session %s', [
+			'userId' => $this->userId,
+			'sessionId' => $sessionId,
+		]));
 		return new DataResponse($result);
 	}
 
@@ -229,6 +236,9 @@ class GoogleAPIController extends Controller {
 		if (isset($result['error'])) {
 			$response = new DataResponse($result['error'], 401);
 		} else {
+			$this->eventDispatcher->dispatchTyped(Operation::DriveImportStarted->event('User %s started a Google Drive import', [
+				'userId' => $this->userId,
+			]));
 			$response = new DataResponse($result);
 		}
 		return $response;
@@ -251,6 +261,10 @@ class GoogleAPIController extends Controller {
 		if (isset($result['error'])) {
 			$response = new DataResponse($result['error'], 401);
 		} else {
+			$this->eventDispatcher->dispatchTyped(Operation::CalendarImported->event('User %s imported the Google calendar %s', [
+				'userId' => $this->userId,
+				'calendarId' => $calId,
+			]));
 			$response = new DataResponse($result);
 		}
 		return $response;
@@ -268,11 +282,15 @@ class GoogleAPIController extends Controller {
 		if ($this->accessToken === '' || $this->userId === null) {
 			return new DataResponse([], 400);
 		}
-		/** @var array{error?:string} $result */
+		/** @var array{error?:string, addressBookKey?:int} $result */
 		$result = $this->googleContactsAPIService->importContacts($this->userId, $uri, $key, $newAddressBookName);
 		if (isset($result['error'])) {
 			$response = new DataResponse($result['error'], 401);
 		} else {
+			$this->eventDispatcher->dispatchTyped(Operation::ContactsImported->event('User %s imported Google contacts into address book %s', [
+				'userId' => $this->userId,
+				'addressBookKey' => $result['addressBookKey'] ?? $key,
+			]));
 			$response = new DataResponse($result);
 		}
 		return $response;

@@ -15,6 +15,7 @@ namespace OCA\Google\Controller;
 use DateTime;
 use Exception;
 use OCA\Google\AppInfo\Application;
+use OCA\Google\AuditLog\Operation;
 use OCA\Google\Service\GoogleAPIService;
 use OCA\Google\Service\GoogleDriveAPIService;
 use OCA\Google\Service\GooglePhotosAPIService;
@@ -29,6 +30,7 @@ use OCP\AppFramework\Services\IInitialState;
 use OCP\Config\IUserConfig;
 use OCP\Constants;
 use OCP\Contacts\IManager as IContactManager;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
@@ -61,6 +63,7 @@ class ConfigController extends Controller {
 		private ?string $userId,
 		private ICrypto $crypto,
 		private SecretService $secretService,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -98,6 +101,9 @@ class ConfigController extends Controller {
 			// and failing against the now-deleted tokens
 			$this->googleDriveApiService->cancelImport($this->userId);
 			$this->googlePhotosApiService->cancelImport($this->userId);
+			$this->eventDispatcher->dispatchTyped(Operation::AccountDisconnected->event('User %s disconnected their Google account', [
+				'userId' => $this->userId,
+			]));
 			$result['user_name'] = '';
 		} else {
 			if (isset($values['drive_output_dir'])) {
@@ -123,13 +129,18 @@ class ConfigController extends Controller {
 	 */
 	#[Http\Attribute\PasswordConfirmationRequired]
 	public function setAdminConfig(array $values): DataResponse {
+		$changedKeys = [];
 		foreach ($values as $key => $value) {
 			if ($key === 'client_secret' && $value === 'dummySecret') {
 				continue;
 			}
 			$sensitive = in_array($key, ['client_secret', 'client_id'], true);
 			$this->appConfig->setAppValueString($key, $value, lazy: true, sensitive: $sensitive);
+			$changedKeys[] = $key;
 		}
+		$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event('Google integration admin settings were changed: %s', [
+			'changedKeys' => implode(', ', $changedKeys),
+		]));
 		return new DataResponse(1);
 	}
 
@@ -232,6 +243,10 @@ class ConfigController extends Controller {
 				$this->secretService->setEncryptedUserValue($this->userId, 'token', $accessToken);
 				$this->secretService->setEncryptedUserValue($this->userId, 'refresh_token', $refreshToken);
 				$username = $this->storeUserInfo();
+				$this->eventDispatcher->dispatchTyped(Operation::AccountConnected->event('User %s connected the Google account %s', [
+					'userId' => $this->userId,
+					'externalUserName' => $username,
+				]));
 				$usePopup = $this->appConfig->getAppValueString('use_popup', '0', lazy: true) === '1';
 				if ($usePopup) {
 					return new RedirectResponse(
