@@ -15,6 +15,8 @@ import { createApp } from 'vue'
 import PersonalSettings from './components/PersonalSettings.vue'
 import { translate as t, translatePlural as n } from '@nextcloud/l10n'
 
+import '@nextcloud/dialogs/style.css'
+
 // eslint-disable-next-line
 'use strict'
 
