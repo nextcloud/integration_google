@@ -366,19 +366,20 @@ class GoogleContactsAPIService {
 
 			// address
 			if (isset($c['addresses']) && is_array($c['addresses'])) {
-				/** @var array{streetAddress?: string, extendedAddress?: string, postalCode?: string, city?: string, type?: string, country?: string, poBox?: string} $address */
+				/** @var array{streetAddress?: string, extendedAddress?: string, postalCode?: string, city?: string, region?: string, type?: string, country?: string, poBox?: string} $address */
 				foreach ($c['addresses'] as $address) {
 					$streetAddress = $address['streetAddress'] ?? '';
 					$extendedAddress = $address['extendedAddress'] ?? '';
 					$postalCode = $address['postalCode'] ?? '';
 					$city = $address['city'] ?? '';
+					$region = $address['region'] ?? '';
 					$addrType = $address['type'] ?? '';
 					$country = $address['country'] ?? '';
 					$postOfficeBox = $address['poBox'] ?? '';
 
 					$type = $addrType ? ['TYPE' => strtoupper($addrType)] : null;
 					$addrProp = $vCard->createProperty('ADR',
-						[0 => $postOfficeBox, 1 => $extendedAddress, 2 => $streetAddress, 3 => $city, 4 => '', 5 => $postalCode, 6 => $country],
+						[0 => $postOfficeBox, 1 => $extendedAddress, 2 => $streetAddress, 3 => $city, 4 => $region, 5 => $postalCode, 6 => $country],
 						$type
 					);
 					$vCard->add($addrProp);
