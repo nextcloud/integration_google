@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.5.0] - 2026-12-17
+
+### Added
+
+- feat(audit): log account connections, admin settings and imports #373 @AndyScherzinger
+
+### Changed
+
+- chore: update dependencies and workflows and support nextcloud 36 #372 @lukasdotcom
+- ci: Add release relay job #370 @AndyScherzinger
+
+### Fixed
+
+- Fix invalid UTF-8 when truncating long event fields #368 @Gobidev
+- Fix inverted logic in consider_all_events #369 @MarcelRobitaille
+- Fix race condition in photos picker #367 @MarcelRobitaille
+- fix: skip invalid folder creation #366 @lukasdotcom
+
 ## [4.4.0] - 2026-06-02
 
 ### Added
