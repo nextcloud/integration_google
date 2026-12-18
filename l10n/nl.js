@@ -61,7 +61,7 @@ OC.L10N.register(
     "Choose where to write imported files" : "Kies waar geïmporteerde bestanden moeten worden weggeschreven",
     "Choose where to write imported \"shared with me\" files" : "Kies waar geïmporteerde bestanden uit \"Gedeeld met mij\" moeten komen",
     "Google data migration" : "Google-gegevensmigratie",
-    "No Google OAuth app configured. Ask your Nextcloud administrator to configure Google connected accounts admin section." : "Geen OAuth-app voor Google ingesteld. Vraag je Nextcloud-beheerder om de instellingen voor Google bij Verbonden accounts in te vullen.",
+    "No Google OAuth app configured. Ask your Nextcloud administrator to configure Google connected accounts admin section." : "Geen OAuth-app voor Google geconfigureerd. Vraag je Nextcloud-beheerder om de instellingen voor Google bij Verbonden accounts in te vullen.",
     "Authentication" : "Authenticatie",
     "Connected as {user}" : "Verbonden als {user}",
     "Disconnect from Google" : "Verbinding met Google verbreken",
