@@ -31,7 +31,7 @@ OC.L10N.register(
     "Your Nextcloud users will then see a \"Connect to Google\" button in their personal settings." : "سپس کاربران نکست‌کلود شما دکمه \"اتصال به Google\" را در تنظیمات شخصی خود مشاهده خواهند کرد.",
     "Client ID" : "Client ID",
     "Client ID of your Google application" : "Client ID برنامه Google شما",
-    "Client secret" : "Client secret",
+    "Client secret" : "رمز کلاینت",
     "Client secret of your Google application" : "Client secret برنامه Google شما",
     "Use a pop-up to authenticate" : "استفاده از پنجره بازشو برای احراز هویت",
     "Last Google Drive import job at {date}" : "آخرین کار وارد کردن پس‌زمینه Google Drive در {date}",

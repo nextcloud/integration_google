@@ -1,6 +1,6 @@
 { "translations": {
     "No logged in user" : "Ingen användare är inloggad",
-    "Missing refresh token in Google response." : "Uppdateringstoken saknas i Googles svar.",
+    "Missing refresh token in Google response." : "Förnyelsetoken saknas i Googles svar.",
     "Error getting OAuth access token." : "Det gick inte att hämta OAuth-åtkomsttoken.",
     "Error during OAuth exchanges" : "Fel vid OAuth-utbytena",
     "Google" : "Google",
@@ -48,7 +48,7 @@
     "_{nbSeen} Google contact seen. {nbAdded} added, {nbUpdated} updated in {name}_::_{nbSeen} Google contacts seen. {nbAdded} added, {nbUpdated} updated in {name}_" : ["{nbSeen} Google-kontakt hittades. {nbAdded} lades till och {nbUpdated} uppdaterades i {name}","{nbSeen} Google-kontakter hittades. {nbAdded} lades till och {nbUpdated} uppdaterades i {name}"],
     "_{total} event successfully imported in {name} ({nbAdded} created, {nbUpdated} updated)_::_{total} events successfully imported in {name} ({nbAdded} created, {nbUpdated} updated)_" : ["{total} händelse importerades till {name} ({nbAdded} skapades, {nbUpdated} uppdaterades)","{total} händelser importerades till {name} ({nbAdded} skapades, {nbUpdated} uppdaterades)"],
     "Failed to import Google calendar" : "Det gick inte att importera Google Kalender",
-    "Google Photos Picker" : "Google Foto-väljaren",
+    "Google Photos Picker" : "Väljaren för Google Foto",
     "Failed to create Google Photos picker session" : "Det gick inte att skapa en session för Google Foto-väljaren",
     "Session queued, it will start automatically after the current import finishes" : "Sessionen har placerats i kö och startar automatiskt när den aktuella importen är klar",
     "Starting importing photos in {targetPath} directory" : "Importen av foton till katalogen {targetPath} startar",
