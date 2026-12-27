@@ -61,7 +61,7 @@ OC.L10N.register(
     "Choose where to write imported files" : "Trieu on voleu desar els fitxers importats",
     "Choose where to write imported \"shared with me\" files" : "Trieu on voleu desar els fitxers importats «compartits amb mi»",
     "Google data migration" : "Migració de dades de Google",
-    "No Google OAuth app configured. Ask your Nextcloud administrator to configure Google connected accounts admin section." : "No s'ha configurat cap aplicació Google OAuth. Demaneu a l'administrador de Nextcloud que configuri la secció d'administració de comptes connectades a Google.",
+    "No Google OAuth app configured. Ask your Nextcloud administrator to configure Google connected accounts admin section." : "No s'ha configurat cap aplicació Google OAuth. Demaneu a l'administrador de Nextcloud que configuri la secció d'administració de comptes connectats a Google.",
     "Authentication" : "Autenticació",
     "Connected as {user}" : "S'ha connectat com a {user}",
     "Disconnect from Google" : "Desconnectar-se de Google",
